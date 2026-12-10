@@ -62,8 +62,8 @@ let shibaTimer = null;
 function shibaTarget() {
   const size = shibaRunner.getBoundingClientRect();
   const maxLeft = Math.max(12, window.innerWidth - size.width - 12);
-  const maxBottom = Math.max(22, Math.min(230, window.innerHeight * .42));
-  return { left: 12 + Math.random() * (maxLeft - 12), bottom: 14 + Math.random() * (maxBottom - 14) };
+  const maxTop = Math.max(12, window.innerHeight - size.height - 12);
+  return { left: 12 + Math.random() * (maxLeft - 12), top: 12 + Math.random() * (maxTop - 12) };
 }
 function shibaWait(min = 1000, max = 2600) { return min + Math.random() * (max - min); }
 function moveShiba() {
@@ -77,7 +77,7 @@ function moveShiba() {
   shibaRunner.classList.add("is-visible", "is-walking");
   requestAnimationFrame(() => {
     shibaRunner.style.left = `${target.left}px`;
-    shibaRunner.style.bottom = `${target.bottom}px`;
+    shibaRunner.style.top = `${target.top}px`;
   });
   window.clearTimeout(shibaTimer);
   shibaTimer = window.setTimeout(() => {
@@ -92,7 +92,7 @@ function moveShiba() {
 function startShibaPet() {
   if (!shibaRunner) return;
   shibaRunner.style.left = "-190px";
-  shibaRunner.style.bottom = "16px";
+  shibaRunner.style.top = `${Math.max(12, window.innerHeight * .5)}px`;
   shibaRunner.style.setProperty("--shiba-direction", "1");
   shibaRunner.classList.add("is-visible", "is-walking");
   window.setTimeout(moveShiba, 250);
