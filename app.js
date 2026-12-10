@@ -58,14 +58,39 @@ const elements = {
 };
 
 const shibaRunner = document.querySelector(".shiba-runner");
-function runShibaGreeting() {
-  if (!shibaRunner || document.hidden) return;
-  shibaRunner.classList.remove("is-running");
-  void shibaRunner.offsetWidth;
-  shibaRunner.classList.add("is-running");
+let shibaTimer = null;
+function shibaTarget() {
+  const size = shibaRunner.getBoundingClientRect();
+  const maxLeft = Math.max(12, window.innerWidth - size.width - 12);
+  const maxBottom = Math.max(18, Math.min(170, window.innerHeight * .34));
+  return { left: 12 + Math.random() * (maxLeft - 12), bottom: 10 + Math.random() * (maxBottom - 10) };
 }
-runShibaGreeting();
-window.setInterval(runShibaGreeting, 62 * 1000);
+function moveShiba() {
+  if (!shibaRunner || document.hidden) return;
+  const currentLeft = Number.parseFloat(shibaRunner.style.left) || 12;
+  const target = shibaTarget();
+  shibaRunner.style.setProperty("--shiba-direction", target.left >= currentLeft ? "1" : "-1");
+  shibaRunner.style.transitionDuration = `${(3.2 + Math.random() * 2.4).toFixed(1)}s, 1.8s, .35s`;
+  shibaRunner.classList.add("is-visible", "is-walking");
+  requestAnimationFrame(() => {
+    shibaRunner.style.left = `${target.left}px`;
+    shibaRunner.style.bottom = `${target.bottom}px`;
+  });
+  window.clearTimeout(shibaTimer);
+  shibaTimer = window.setTimeout(() => {
+    shibaRunner.classList.remove("is-walking");
+    shibaTimer = window.setTimeout(moveShiba, 900 + Math.random() * 1800);
+  }, 4300 + Math.random() * 2200);
+}
+function startShibaPet() {
+  if (!shibaRunner) return;
+  shibaRunner.style.left = "-190px";
+  shibaRunner.style.bottom = "16px";
+  shibaRunner.style.setProperty("--shiba-direction", "1");
+  window.setTimeout(moveShiba, 250);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) moveShiba(); });
+startShibaPet();
 
 function loadList(key) {
   try { const value = JSON.parse(localStorage.getItem(key)); return Array.isArray(value) ? value : []; } catch { return []; }
