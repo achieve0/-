@@ -22,13 +22,13 @@ body { position: relative; min-height: 100vh; margin: 0; color: var(--text); bac
 .university-watermark { position: fixed; top: 50%; left: 50%; z-index: 0; width: min(56vw, 620px); transform: translate(-50%, -50%); opacity: .12; pointer-events: none; filter: saturate(.95) contrast(.85); mix-blend-mode: multiply; }
 .university-watermark img { display: block; width: 100%; height: auto; }
 .shiba-runner { position: fixed; left: -190px; bottom: 16px; z-index: 4; width: clamp(112px, 12vw, 150px); height: clamp(112px, 15vw, 180px); overflow: hidden; pointer-events: none; opacity: 0; transition: left 3.6s cubic-bezier(.32,.05,.36,1), bottom 2.2s cubic-bezier(.32,.05,.36,1), opacity .35s ease; }
-.shiba-sprite { width: 400%; height: 100%; }
+.shiba-sprite { width: 800%; height: 100%; }
 .shiba-runner img { display: block; width: 100%; height: 100%; max-width: none; filter: drop-shadow(0 8px 8px rgba(23, 54, 58, .16)); transform: scaleX(var(--shiba-direction, 1)); transform-origin: center bottom; }
 .shiba-runner.is-visible { opacity: 1; }
-.shiba-runner.is-walking .shiba-sprite { animation: shiba-frames .58s steps(4) infinite; }
+.shiba-runner.is-walking .shiba-sprite { animation: shiba-frames .82s steps(8) infinite; }
 .shiba-runner.is-idle img { animation: shiba-idle 1.6s ease-in-out infinite; }
 .shiba-runner.is-playing img { animation: shiba-play .7s ease-in-out infinite; }
-@keyframes shiba-frames { from { transform: translateX(0); } to { transform: translateX(-75%); } }
+@keyframes shiba-frames { from { transform: translateX(0); } to { transform: translateX(-87.5%); } }
 @keyframes shiba-idle { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 @keyframes shiba-play { 0%, 100% { translate: 0 0; rotate: 0deg; } 35% { translate: 0 -22px; rotate: -5deg; } 70% { translate: 0 -3px; rotate: 5deg; } }
 button, input, textarea, select { font: inherit; }
