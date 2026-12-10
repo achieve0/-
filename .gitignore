@@ -1,0 +1,26 @@
+# 환경변수와 비밀정보
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+*secret*
+*credential*
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+
+# 개인 개발환경 및 운영체제 파일
+node_modules/
+.vscode/
+.idea/
+.git-meta/
+.DS_Store
+Thumbs.db
+
+# 로컬 로그/임시 파일
+*.log
+*.tmp
+preview-server-output.txt

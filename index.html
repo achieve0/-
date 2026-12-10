@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>앵커사업단 프로젝트 관리</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="university-watermark" aria-hidden="true">
+      <img src="nazareth-symbol.png" alt="" />
+    </div>
+    <main class="container">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">나사렛대학교 앵커사업단</p>
+          <h1>프로젝트 관리</h1>
+          <p class="subtitle">프로젝트 이름과 설명을 등록하고 한 곳에서 관리하세요.</p>
+        </div>
+        <button class="primary-button" id="newProjectButton">+ 프로젝트 등록</button>
+      </header>
+
+      <section class="auth-card" aria-label="계정 로그인">
+        <div class="auth-copy">
+          <p class="eyebrow">내 업무 공간</p>
+          <strong id="authTitle">로그인하면 프로젝트를 안전하게 관리할 수 있습니다.</strong>
+          <span id="authStatus">이메일과 비밀번호로 계정을 만들거나 로그인해 주세요.</span>
+        </div>
+        <form id="authForm" class="auth-form">
+          <label class="auth-field"><span class="sr-only">이메일</span><input id="authEmail" type="email" autocomplete="email" placeholder="이메일" required /></label>
+          <label class="auth-field"><span class="sr-only">비밀번호</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="비밀번호" minlength="6" required /></label>
+          <button class="secondary-button" type="submit" data-auth-action="login">로그인</button>
+          <button class="primary-button" type="button" id="signUpButton">계정 만들기</button>
+          <button class="secondary-button auth-logout" type="button" id="logoutButton" hidden>로그아웃</button>
+        </form>
+      </section>
+
+      <section class="summary-card" aria-label="프로젝트 요약">
+        <div>
+          <span class="summary-label">등록된 프로젝트</span>
+          <strong id="projectCount">0</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div>
+          <span class="summary-label">전체 할 일</span>
+          <strong id="taskCount">0</strong>
+        </div>
+        <span class="summary-note">브라우저에 자동 저장됩니다</span>
+      </section>
+
+      <section class="project-section">
+        <div class="section-heading">
+          <div>
+            <h2>프로젝트 목록</h2>
+            <p>등록한 프로젝트를 수정하거나 삭제할 수 있습니다.</p>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">프로젝트 검색</span>
+            <input id="searchInput" type="search" placeholder="프로젝트 검색" />
+          </label>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">＋</div>
+          <h3>아직 등록된 프로젝트가 없습니다.</h3>
+          <p>첫 프로젝트를 등록해 보세요.</p>
+          <button class="secondary-button" id="emptyNewButton">프로젝트 등록하기</button>
+        </div>
+
+        <div id="projectList" class="project-list" aria-live="polite"></div>
+      </section>
+
+      <section class="calendar-section" aria-labelledby="calendarTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="calendarTitle">마감일 달력</h2>
+            <p>날짜를 누르면 해당 날짜의 할 일을 확인할 수 있습니다.</p>
+          </div>
+          <div class="calendar-controls">
+            <button class="calendar-nav" id="previousMonthButton" aria-label="이전 달">‹</button>
+            <strong id="calendarMonthLabel"></strong>
+            <button class="calendar-nav" id="nextMonthButton" aria-label="다음 달">›</button>
+          </div>
+        </div>
+
+        <div class="calendar-layout">
+          <div class="calendar" id="calendar" aria-label="마감일 달력"></div>
+          <aside class="selected-date-panel">
+            <p class="eyebrow">선택한 날짜</p>
+            <h3 id="selectedDateLabel">날짜를 선택해 주세요</h3>
+            <div id="selectedDateTasks" class="selected-date-tasks">
+              <p class="no-task">달력에서 날짜를 선택해 주세요.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div id="projectModal" class="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">프로젝트 관리</p>
+            <h2 id="modalTitle">프로젝트 등록</h2>
+          </div>
+          <button class="icon-button" id="closeModalButton" aria-label="닫기">×</button>
+        </div>
+
+        <form id="projectForm" novalidate>
+          <label class="form-field">
+            <span>프로젝트 이름 <b>*</b></span>
+            <input id="projectName" name="name" type="text" maxlength="80" placeholder="프로젝트 이름을 입력하세요" required />
+            <small class="error-message" id="nameError"></small>
+          </label>
+
+          <label class="form-field">
+            <span>프로젝트 설명 <b>*</b></span>
+            <textarea id="projectDescription" name="description" rows="6" maxlength="500" placeholder="프로젝트의 목적과 주요 내용을 입력하세요" required></textarea>
+            <div class="field-footer"><small class="error-message" id="descriptionError"></small><small id="characterCount">0 / 500</small></div>
+          </label>
+
+          <div class="modal-actions">
+            <button type="button" class="secondary-button" id="cancelButton">취소</button>
+            <button type="submit" class="primary-button" id="saveButton">등록하기</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div id="taskModal" class="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">할 일 관리</p>
+            <h2 id="taskModalTitle">할 일 등록</h2>
+            <p class="modal-context" id="taskProjectName"></p>
+          </div>
+          <button class="icon-button" id="closeTaskModalButton" aria-label="닫기">×</button>
+        </div>
+
+        <form id="taskForm" novalidate>
+          <label class="form-field">
+            <span>할 일 이름 <b>*</b></span>
+            <input id="taskTitle" name="title" type="text" maxlength="100" placeholder="할 일 이름을 입력하세요" required />
+            <small class="error-message" id="taskTitleError"></small>
+          </label>
+
+          <label class="form-field">
+            <span>담당자</span>
+            <input id="taskAssignee" name="assignee" type="text" maxlength="50" placeholder="담당자 이름을 입력하세요" />
+          </label>
+
+          <div class="form-row">
+            <label class="form-field">
+              <span>마감일</span>
+              <input id="taskDueDate" name="dueDate" type="date" />
+            </label>
+
+            <label class="form-field">
+              <span>진행 상태</span>
+              <select id="taskStatus" name="status">
+                <option value="todo">할 일</option>
+                <option value="in-progress">진행 중</option>
+                <option value="done">완료</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="secondary-button" id="cancelTaskButton">취소</button>
+            <button type="submit" class="primary-button" id="saveTaskButton">등록하기</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=20261210-3"></script>
+  </body>
+</html>
