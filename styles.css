@@ -21,6 +21,18 @@
 body { position: relative; min-height: 100vh; margin: 0; color: var(--text); background: radial-gradient(circle at 8% 0%, rgba(81, 189, 197, .18), transparent 30%), radial-gradient(circle at 92% 12%, rgba(139, 107, 217, .12), transparent 26%), var(--background); }
 .university-watermark { position: fixed; top: 50%; left: 50%; z-index: 0; width: min(56vw, 620px); transform: translate(-50%, -50%); opacity: .12; pointer-events: none; filter: saturate(.95) contrast(.85); mix-blend-mode: multiply; }
 .university-watermark img { display: block; width: 100%; height: auto; }
+.shiba-runner { position: fixed; right: 0; bottom: 16px; z-index: 4; width: clamp(132px, 17vw, 218px); pointer-events: none; opacity: 0; transform: translate3d(-180px, 0, 0); }
+.shiba-runner img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 8px rgba(23, 54, 58, .16)); }
+.shiba-runner.is-running { animation: shiba-run 8s cubic-bezier(.2, .72, .28, 1) both; }
+@keyframes shiba-run {
+  0% { opacity: 0; transform: translate3d(-180px, 0, 0) rotate(-3deg); }
+  8% { opacity: 1; }
+  25% { transform: translate3d(-4vw, -7px, 0) rotate(2deg); }
+  45% { transform: translate3d(-12vw, 0, 0) rotate(-2deg); }
+  68% { transform: translate3d(34vw, -5px, 0) rotate(2deg); }
+  90% { opacity: 1; transform: translate3d(78vw, 0, 0) rotate(-2deg); }
+  100% { opacity: 0; transform: translate3d(calc(100vw + 220px), 0, 0) rotate(2deg); }
+}
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 .container { position: relative; z-index: 1; width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 52px 0 96px; }
@@ -152,6 +164,7 @@ input:focus, textarea:focus, select:focus, .search-box input:focus { border-colo
 }
 
 @media (max-width: 640px) {
+  .shiba-runner { bottom: 10px; width: 138px; }
   .container { width: min(100% - 24px, 560px); padding-top: 25px; padding-bottom: 60px; }
   .page-header, .section-heading { align-items: stretch; flex-direction: column; gap: 18px; }
   .page-header { padding-bottom: 25px; }

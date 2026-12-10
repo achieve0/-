@@ -57,6 +57,15 @@ const elements = {
   calendar: document.querySelector("#calendar"), calendarMonthLabel: document.querySelector("#calendarMonthLabel"), selectedDateLabel: document.querySelector("#selectedDateLabel"), selectedDateTasks: document.querySelector("#selectedDateTasks"),
 };
 
+const shibaRunner = document.querySelector(".shiba-runner");
+function runShibaGreeting() {
+  if (!shibaRunner || document.hidden) return;
+  shibaRunner.classList.remove("is-running");
+  void shibaRunner.offsetWidth;
+  shibaRunner.classList.add("is-running");
+}
+window.setInterval(runShibaGreeting, 60 * 1000);
+
 function loadList(key) {
   try { const value = JSON.parse(localStorage.getItem(key)); return Array.isArray(value) ? value : []; } catch { return []; }
 }
