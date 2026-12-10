@@ -23,14 +23,18 @@ body { position: relative; min-height: 100vh; margin: 0; color: var(--text); bac
 .university-watermark img { display: block; width: 100%; height: auto; }
 .shiba-runner { position: fixed; right: 0; bottom: 16px; z-index: 4; width: clamp(132px, 17vw, 218px); pointer-events: none; opacity: 0; transform: translate3d(-180px, 0, 0); }
 .shiba-runner img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 8px rgba(23, 54, 58, .16)); }
-.shiba-runner.is-running { animation: shiba-run 8s cubic-bezier(.2, .72, .28, 1) both; }
+.shiba-runner.is-running { animation: shiba-run 60s linear both; }
 @keyframes shiba-run {
   0% { opacity: 0; transform: translate3d(-180px, 0, 0) rotate(-3deg); }
-  8% { opacity: 1; }
-  25% { transform: translate3d(-4vw, -7px, 0) rotate(2deg); }
-  45% { transform: translate3d(-12vw, 0, 0) rotate(-2deg); }
-  68% { transform: translate3d(34vw, -5px, 0) rotate(2deg); }
-  90% { opacity: 1; transform: translate3d(78vw, 0, 0) rotate(-2deg); }
+  5% { opacity: 1; transform: translate3d(-2vw, -4px, 0) rotate(2deg); }
+  14% { transform: translate3d(14vw, -12px, 0) rotate(-2deg); }
+  25% { transform: translate3d(31vw, 0, 0) rotate(2deg); }
+  37% { transform: translate3d(20vw, -8px, 0) rotate(-2deg); }
+  49% { transform: translate3d(48vw, -2px, 0) rotate(2deg); }
+  61% { transform: translate3d(68vw, -13px, 0) rotate(-2deg); }
+  73% { transform: translate3d(56vw, 0, 0) rotate(2deg); }
+  86% { transform: translate3d(79vw, -8px, 0) rotate(-2deg); }
+  95% { opacity: 1; transform: translate3d(88vw, 0, 0) rotate(2deg); }
   100% { opacity: 0; transform: translate3d(calc(100vw + 220px), 0, 0) rotate(2deg); }
 }
 button, input, textarea, select { font: inherit; }

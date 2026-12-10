@@ -64,7 +64,8 @@ function runShibaGreeting() {
   void shibaRunner.offsetWidth;
   shibaRunner.classList.add("is-running");
 }
-window.setInterval(runShibaGreeting, 60 * 1000);
+runShibaGreeting();
+window.setInterval(runShibaGreeting, 62 * 1000);
 
 function loadList(key) {
   try { const value = JSON.parse(localStorage.getItem(key)); return Array.isArray(value) ? value : []; } catch { return []; }
